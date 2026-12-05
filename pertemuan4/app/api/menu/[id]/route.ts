@@ -1,0 +1,137 @@
+
+import { NextResponse } from 'next/server';
+import {
+  getSemuaMenu,
+  setSemuaMenu,
+} from '@/lib/menuStore';
+
+// GET /api/menu/:id
+// Mengambil detail satu menu
+
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
+
+  const menu = getSemuaMenu().find(
+    (m) => m.id === Number(id)
+  );
+
+  if (!menu) {
+    return NextResponse.json(
+      {
+        pesan: `Menu dengan ID ${id} tidak ditemukan.`,
+      },
+      { status: 404 }
+    );
+  }
+
+  return NextResponse.json(
+    { data: menu },
+    { status: 200 }
+  );
+}
+
+// PATCH /api/menu/:id
+// Mengubah harga atau status menu
+
+export async function PATCH(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
+
+  const menu = getSemuaMenu().find(
+    (m) => m.id === Number(id)
+  );
+
+  if (!menu) {
+    return NextResponse.json(
+      {
+        pesan: `Menu dengan ID ${id} tidak ditemukan.`,
+      },
+      { status: 404 }
+    );
+  }
+
+  try {
+    const body: {
+      tersedia?: unknown;
+      harga?: unknown;
+    } = await request.json();
+
+    if (body.tersedia !== undefined) {
+      if (typeof body.tersedia !== 'boolean') {
+        return NextResponse.json(
+          { pesan: 'Status tersedia harus berupa boolean.' },
+          { status: 400 }
+        );
+      }
+
+      menu.tersedia = body.tersedia;
+    }
+
+    if (body.harga !== undefined) {
+      const harga = Number(body.harga);
+
+      if (!Number.isFinite(harga) || harga <= 0) {
+        return NextResponse.json(
+          { pesan: 'Harga harus lebih dari 0.' },
+          { status: 400 }
+        );
+      }
+
+      menu.harga = harga;
+    }
+
+    return NextResponse.json(
+      {
+        pesan: 'Data menu berhasil diperbarui.',
+        data: menu,
+      },
+      { status: 200 }
+    );
+  } catch {
+    return NextResponse.json(
+      { pesan: 'Format JSON tidak valid.' },
+      { status: 400 }
+    );
+  }
+}
+
+// DELETE /api/menu/:id
+// Menghapus menu berdasarkan ID
+
+export async function DELETE(
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
+
+  const daftarMenu = getSemuaMenu();
+
+  const ada = daftarMenu.some(
+    (m) => m.id === Number(id)
+  );
+
+  if (!ada) {
+    return NextResponse.json(
+      {
+        pesan: `Menu dengan ID ${id} tidak ditemukan.`,
+      },
+      { status: 404 }
+    );
+  }
+
+  setSemuaMenu(
+    daftarMenu.filter((m) => m.id !== Number(id))
+  );
+
+  return NextResponse.json(
+    {
+      pesan: `Menu dengan ID ${id} berhasil dihapus.`,
+    },
+    { status: 200 }
+  );
+}

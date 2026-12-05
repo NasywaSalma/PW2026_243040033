@@ -1,0 +1,282 @@
+# ☕ KopiKampus — Modul 4 Praktikum Web
+
+Aplikasi **Manajemen Menu Kedai Kopi Kampus (KopiKampus)** merupakan project praktikum web yang dikembangkan menggunakan Next.js dan TypeScript (TSX).
+
+Project ini menerapkan konsep **Route Handler, REST API, CRUD, Data Fetching, Server Component, Client Component, Dynamic Route, Loading UI, dan Error Handling**.
+
+---
+
+## 📌 1. Deskripsi Project
+
+KopiKampus merupakan aplikasi web sederhana untuk mengelola daftar menu kedai kopi kampus. Aplikasi ini memungkinkan pengguna melihat daftar menu, menambahkan menu baru, mencari menu berdasarkan nama, memfilter kategori, mengubah status ketersediaan, mengedit harga, dan menghapus menu.
+
+Selain pengelolaan menu, aplikasi ini menyediakan halaman Inspirasi Resep yang mengambil data dari API publik DummyJSON.
+
+Project dikembangkan sebagai implementasi materi Praktikum Web Pertemuan 4.
+
+## 🎯 2. Tujuan Praktikum
+
+1. Memahami penerapan Route Handler pada Next.js.
+2. Mengimplementasikan REST API menggunakan metode HTTP.
+3. Menerapkan operasi CRUD (Create, Read, Update, Delete).
+4. Memahami proses pengambilan data menggunakan Fetch API.
+5. Menerapkan Server Component dan Client Component.
+6. Mengimplementasikan Dynamic Route berdasarkan parameter ID.
+7. Menerapkan Loading UI dan Error Handling.
+8. Melakukan pengujian API menggunakan Postman.
+
+## 🛠️ 3. Teknologi yang Digunakan
+
+| Teknologi | Kegunaan |
+|---|---|
+| Next.js | Framework aplikasi web |
+| TypeScript (TSX) | Penulisan kode bertipe |
+| React | Pengembangan komponen UI |
+| Tailwind CSS | Styling antarmuka |
+| DummyJSON API | Sumber data resep publik |
+| Postman | Pengujian REST API |
+| Node.js | Runtime JavaScript |
+
+## ✨ 4. Fitur Aplikasi
+
+### A. Manajemen Katalog Menu
+
+- Menampilkan seluruh daftar menu.
+- Menambahkan menu baru.
+- Mencari menu berdasarkan nama.
+- Memfilter menu berdasarkan kategori.
+- Mengubah status ketersediaan menu.
+- Mengedit harga menu.
+- Menghapus menu.
+- Menampilkan ringkasan total menu, menu tersedia, dan menu habis.
+
+### B. REST API
+
+Mengimplementasikan endpoint API untuk pengelolaan data menu menggunakan metode GET, POST, PATCH, dan DELETE.
+
+### C. Inspirasi Resep
+
+- Mengambil data resep dari DummyJSON.
+- Menampilkan daftar resep.
+- Menampilkan detail resep berdasarkan ID.
+- Menampilkan daftar bahan (Ingredients).
+- Menampilkan langkah memasak (Instructions).
+
+### D. Loading UI dan Error Handling
+
+- Menampilkan tampilan loading ketika proses pengambilan data berlangsung.
+- Menampilkan halaman penanganan kesalahan.
+- Menggunakan notFound() untuk menangani data resep yang tidak ditemukan.
+
+## 📂 5. Struktur Folder Project
+
+```text
+pertemuan4/
+│
+├── app/
+│   ├── api/
+│   │   └── menu/
+│   │       ├── route.ts
+│   │       └── [id]/
+│   │           └── route.ts
+│   │
+│   ├── components/
+│   │   └── KatalogMenuClient.tsx
+│   │
+│   ├── inspirasi/
+│   │   ├── [id]/
+│   │   │   └── page.tsx
+│   │   ├── error.tsx
+│   │   ├── loading.tsx
+│   │   └── page.tsx
+│   │
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+│
+├── lib/
+│   └── menuStore.ts
+│
+├── public/
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── next.config.ts
+└── README.md
+```
+
+## 🔌 6. Dokumentasi Endpoint API
+
+Base URL:
+
+```text
+http://localhost:3000
+```
+
+### A. Endpoint Menu
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| GET | `/api/menu` | Mengambil seluruh menu |
+| GET | `/api/menu?cari=latte` | Mencari menu |
+| GET | `/api/menu?kategori=Kopi` | Memfilter kategori |
+| POST | `/api/menu` | Menambahkan menu |
+| GET | `/api/menu/[id]` | Mengambil detail menu |
+| PATCH | `/api/menu/[id]` | Memperbarui data menu |
+| DELETE | `/api/menu/[id]` | Menghapus menu |
+
+### B. Contoh Request POST
+
+Endpoint:
+
+```text
+POST /api/menu
+```
+
+Request Body:
+
+```json
+{
+  "nama": "Matcha Latte",
+  "kategori": "Non-Kopi",
+  "harga": 24000
+}
+```
+
+### C. Contoh Request PATCH
+
+Endpoint:
+
+```text
+PATCH /api/menu/1
+```
+
+Request Body untuk mengubah harga:
+
+```json
+{
+  "harga": 25000
+}
+```
+
+Request Body untuk mengubah status:
+
+```json
+{
+  "tersedia": false
+}
+```
+
+### D. Contoh Request DELETE
+
+Endpoint:
+
+```text
+DELETE /api/menu/1
+```
+
+Request tersebut digunakan untuk menghapus menu berdasarkan ID.
+
+## 🌐 7. Integrasi API Publik
+
+Aplikasi menggunakan DummyJSON sebagai sumber data resep.
+
+API daftar resep:
+
+```text
+https://dummyjson.com/recipes?limit=6
+```
+
+API detail resep:
+
+```text
+https://dummyjson.com/recipes/1
+```
+
+Data yang ditampilkan meliputi:
+
+- Nama resep.
+- Jenis masakan.
+- Rating.
+- Waktu persiapan.
+- Waktu memasak.
+- Tingkat kesulitan.
+- Daftar bahan.
+- Langkah memasak.
+
+## 🚀 8. Cara Menjalankan Project
+
+### Persyaratan
+
+Pastikan perangkat sudah memiliki:
+
+- Node.js.
+- npm.
+- Visual Studio Code.
+
+### Langkah Instalasi
+
+1. Buka folder project `pertemuan4` melalui Visual Studio Code.
+2. Buka terminal.
+3. Jalankan perintah:
+
+```bash
+npm install
+```
+
+4. Setelah proses instalasi selesai, jalankan:
+
+```bash
+npm run dev
+```
+
+5. Buka browser dan akses:
+
+```text
+http://localhost:3000
+```
+
+Pastikan menggunakan port yang ditampilkan oleh terminal jika port 3000 sedang digunakan aplikasi lain.
+
+## 🧪 9. Pengujian Aplikasi
+
+Pengujian dilakukan melalui browser dan Postman.
+
+Skenario pengujian yang digunakan:
+
+| No. | Skenario | Hasil yang Diharapkan |
+|---|---|---|
+| 1 | GET seluruh menu | 200 OK |
+| 2 | GET pencarian latte | 200 OK |
+| 3 | POST tambah menu | 201 Created |
+| 4 | POST data tidak valid | 400 Bad Request |
+| 5 | PATCH status atau harga | 200 OK |
+| 6 | DELETE menu dan pemeriksaan ID tidak ditemukan | 200 OK dan 404 Not Found |
+
+Pengujian tambahan dilakukan pada halaman detail resep menggunakan Dynamic Route:
+
+```text
+/inspirasi/1
+/inspirasi/2
+/inspirasi/9999
+```
+
+ID resep yang tersedia menampilkan detail resep, sedangkan ID yang tidak ditemukan menampilkan halaman 404.
+
+## 📚 10. Kesimpulan
+
+Melalui praktikum Pertemuan 4, aplikasi KopiKampus berhasil dikembangkan dengan menerapkan konsep pengelolaan data melalui REST API dan Route Handler pada Next.js.
+
+Aplikasi memiliki fitur CRUD untuk manajemen menu, pencarian dan filter kategori, serta integrasi API publik DummyJSON untuk menampilkan inspirasi resep.
+
+Selain itu, implementasi Dynamic Route, Loading UI, dan Error Handling memberikan pemahaman mengenai pengembangan aplikasi web yang lebih terstruktur.
+
+Project ini menjadi penerapan praktis materi integrasi API dan pengelolaan data pada framework Next.js.
+
+---
+
+**Nama Project:** KopiKampus  
+**Mata Kuliah:** Praktikum Pemrograman Web  
+**Pertemuan:** 4  
+**Bahasa Pemrograman:** TypeScript (TSX)  
+**Framework:** Next.js
