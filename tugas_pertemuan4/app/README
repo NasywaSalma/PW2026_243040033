@@ -1,0 +1,106 @@
+# 🎀 Daftar Tugas Kuliah — My Study Space
+
+Aplikasi **Daftar Tugas Kuliah** merupakan aplikasi berbasis web yang dikembangkan menggunakan **Next.js 16** dan **TypeScript**. Aplikasi ini dirancang untuk membantu mahasiswa mengelola tugas perkuliahan, memantau deadline, menentukan prioritas, serta mengatur status pengerjaan tugas.
+
+Aplikasi memiliki tampilan sederhana dengan tema pink pastel agar nyaman digunakan.
+
+## ✨ Fitur Aplikasi
+
+### 1. Manajemen Tugas (CRUD)
+- **Create:** Menambahkan tugas baru.
+- **Read:** Menampilkan seluruh daftar tugas dan detail tugas.
+- **Update:** Mengubah informasi dan status tugas.
+- **Delete:** Menghapus tugas.
+
+### 2. Pengelolaan Status Tugas
+
+Setiap tugas memiliki tiga kategori status:
+- Belum Dikerjakan
+- Sedang Proses
+- Sudah Dikerjakan
+
+### 3. Prioritas Tugas
+
+Pengguna dapat menentukan tingkat prioritas:
+- Rendah
+- Sedang
+- Tinggi
+
+### 4. Fitur Tambahan
+- Pencarian tugas berdasarkan judul dan mata kuliah.
+- Filter tugas berdasarkan status.
+- Ringkasan jumlah tugas berdasarkan status.
+- Tampilan detail tugas berdasarkan ID.
+- Daily Motivation menggunakan API publik.
+- Loading state dan error handling.
+- Validasi input pada API.
+
+## 🛠️ Teknologi yang Digunakan
+
+| Teknologi | Kegunaan |
+|---|---|
+| Next.js 16 | Framework aplikasi web |
+| React | Membangun antarmuka pengguna |
+| TypeScript | Menambahkan tipe data |
+| Tailwind CSS | Mengatur tampilan dan desain |
+| DummyJSON API | Mengambil data motivasi |
+| Postman | Pengujian REST API |
+| Node.js | Menjalankan lingkungan aplikasi |
+
+## 📁 Struktur Folder
+
+```text
+tugas_pertemuan4/
+│
+├── app/
+│   ├── api/
+│   │   └── tasks/
+│   │       ├── [id]/
+│   │       │   └── route.ts
+│   │       └── route.ts
+│   │
+│   ├── components/
+│   │   └── TaskListClient.tsx
+│   │
+│   ├── tasks/
+│   │   └── [id]/
+│   │       └── page.tsx
+│   │
+│   ├── error.tsx
+│   ├── loading.tsx
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+│
+├── lib/
+│   └── taskStore.ts
+│
+├── public/
+├── package.json
+├── package-lock.json
+├── README.md
+└── tsconfig.json
+```
+
+## 🚀 Cara Menjalankan Aplikasi
+
+### 1. Persiapan
+
+Pastikan perangkat sudah memiliki:
+- Node.js
+- npm
+- Visual Studio Code
+
+### 2. Membuka Project
+
+Buka folder project melalui Visual Studio Code atau terminal.
+
+### 3. Menginstal Dependencies
+
+Jalankan perintah:
+
+```bash
+npm install
+```
+
+### 4. Men
